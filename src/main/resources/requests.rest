@@ -1,0 +1,58 @@
+### GET - lista osób
+GET http://localhost:53791/api/people
+Accept: application/json
+
+
+### GET - poprawne
+GET http://localhost:53791/api/people/0
+Accept: application/json
+
+
+### GET - błąd 404
+GET http://localhost:53791/api/people/999
+Accept: application/json
+
+
+### POST - poprawne
+POST http://localhost:53791/api/people
+Content-Type: application/json
+
+{
+  "firstName": "Piotr",
+  "familyName": "Zieliński"
+}
+
+
+### POST - niepoprawne
+POST http://localhost:53791/api/people
+Content-Type: application/json
+
+
+### PUT - poprawne
+PUT http://localhost:53791/api/people/0
+Content-Type: application/json
+
+{
+  "firstName": "Janek",
+  "familyName": "Kowal"
+}
+
+
+### PUT - błąd 404
+PUT http://localhost:53791/api/people/999
+Content-Type: application/json
+
+{
+  "firstName": "NieMa",
+  "familyName": "TakiejOsoby"
+}
+
+
+### DELETE - poprawne
+DELETE http://localhost:53791/api/people/1
+Accept: application/json
+
+
+### DELETE - błąd 404
+DELETE http://localhost:53791/api/people/999
+Accept: application/json
