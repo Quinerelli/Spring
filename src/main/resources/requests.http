@@ -1,0 +1,99 @@
+### -------------------------------
+### 1. GET — wszystkie lokalizacje
+### -------------------------------
+GET http://localhost:8080/api/locations
+Accept: application/json
+
+
+### -------------------------------
+### 2. POST — dodanie lokalizacji
+### -------------------------------
+POST http://localhost:8080/api/locations
+Content-Type: application/json
+
+{
+  "city": "Warsaw",
+  "country": "Poland"
+}
+
+
+### -------------------------------
+### 3. GET — jedna lokalizacja
+### -------------------------------
+GET http://localhost:8080/api/locations/1
+Accept: application/json
+
+
+### -------------------------------
+### 4. PUT — pełna aktualizacja lokalizacji
+### -------------------------------
+PUT http://localhost:8080/api/locations/1
+Content-Type: application/json
+
+{
+  "city": "Krakow",
+  "country": "Poland"
+}
+
+
+### -------------------------------
+### 5. PATCH — częściowa aktualizacja lokalizacji
+### -------------------------------
+PATCH http://localhost:8080/api/locations/1
+Content-Type: application/json
+
+{
+  "city": "Gdansk"
+}
+
+
+### -------------------------------
+### 6. DELETE — usuwanie lokalizacji
+### -------------------------------
+DELETE http://localhost:8080/api/locations/1
+
+
+
+### -------------------------------
+### 7. POST — dodanie danych pogodowych
+### -------------------------------
+POST http://localhost:8080/api/meteos
+Content-Type: application/json
+
+{
+  "temperature": 15.5,
+  "date": "2024-01-20",
+  "location": "http://localhost:8080/api/locations/2"
+}
+
+
+
+### -------------------------------
+### 8. GET — wszystkie Meteo
+### -------------------------------
+GET http://localhost:8080/api/meteos
+Accept: application/json
+
+
+
+### -------------------------------
+### 9. QUERY — Location by country
+### -------------------------------
+GET http://localhost:8080/api/locations/search/findByCountry?country=Poland
+Accept: application/json
+
+
+
+### -------------------------------
+### 10. QUERY — Location by city
+### -------------------------------
+GET http://localhost:8080/api/locations/search/findByCity?city=Warsaw
+Accept: application/json
+
+
+
+### -------------------------------
+### 11. QUERY — Meteo newer than date and for location
+### -------------------------------
+GET http://localhost:8080/api/meteos/search/findByDateGreaterThanEqualAndLocation?date=2024-01-01&location=http://localhost:8080/api/locations/2
+Accept: application/json
